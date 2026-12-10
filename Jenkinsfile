@@ -17,19 +17,20 @@ pipeline{
             }
         }
 
-        stage('stop existing container'){
+        stage('deployment'){
             steps{
-                bat 'docker stop parameter-container'
-                bat 'docker rm parameter-container'
+                bat'''
+                docker stop parameter-cont 2>NUL || echo container not running 
+
+                docker rm parameter-cont 2>NUL || echo container does not exist
+                docker run -d --name jenkins-parameter-container -p 8085:5000 %IMAGE_NAME%:%IMAGE_TAG%
+                '''
+
             }
         }
 
-
-        stage ('container run'){
-            steps{
-                bat 'docker run -d --name parameter-cont -p 8085:5000 %IMAGE_NAME%:%IMAGE_TAG%'
-            }
-        }
 
     }
+
+    
 }
