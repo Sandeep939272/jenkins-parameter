@@ -17,6 +17,11 @@ pipeline{
             }
         }
     }
+    stage{
+        steps{
+            bat 'docker run -d --name paramter-container -p 8085:5000 %IMAGE_NAME%:%IMAGE_TAG%'
+        }
+    }
 
-    
+
 }
