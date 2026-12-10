@@ -17,10 +17,17 @@ pipeline{
             }
         }
 
+        stage('stop existing container'){
+            steps{
+                bat 'docker stop parameter-container'
+                bat 'docker rm parameter-container'
+            }
+        }
+
 
         stage ('container run'){
             steps{
-                bat 'docker run -d --name parameter-container -p 8085:5000 %IMAGE_NAME%:%IMAGE_TAG%'
+                bat 'docker run -d --name parameter-cont -p 8085:5000 %IMAGE_NAME%:%IMAGE_TAG%'
             }
         }
 
