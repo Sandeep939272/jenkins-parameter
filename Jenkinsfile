@@ -27,7 +27,7 @@ pipeline{
         stage('deployment'){
             steps{
                 bat'''
-                docker stop jenkins-paramter-container 2>NUL || echo container not running 
+                docker stop jenkins-parameter-container 2>NUL || echo container not running 
 
                 docker rm parameter-cont || echo container does not exist
                 docker run -d --name jenkins-parameter-container1 -v flask-data:/data -p 8085:5000 %IMAGE_NAME%:%IMAGE_TAG%
