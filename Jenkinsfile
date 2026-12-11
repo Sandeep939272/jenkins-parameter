@@ -39,7 +39,7 @@ pipeline{
 
         stage ('verify volume persistance') {
             steps{
-                bat 'docker exec jenkins-parameter-container3 cat  data/message.txt'
+                bat 'docker exec jenkins-parameter-container3 cat  /data/message.txt'
             }
         }
 
