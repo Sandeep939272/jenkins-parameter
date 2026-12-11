@@ -30,7 +30,7 @@ pipeline{
                 docker stop jenkins-parameter-container2 2>NUL || echo container not running 
 
                 docker rm jenkins-parameter-container2 2>NUL || echo container does not exist
-                docker run -d --name jenkins-parameter-container3 -v flask-data:/data -p 8085:5000 %IMAGE_NAME%:%IMAGE_TAG%
+                docker run -d --name jenkins-parameter-container4 -v flask-data:/data -p 8085:5000 %IMAGE_NAME%:%IMAGE_TAG%
                 '''
 
             }
@@ -39,7 +39,7 @@ pipeline{
 
         stage ('verify volume persistance') {
             steps{
-                bat 'docker exec jenkins-parameter-container3 cat  /data/message.txt'
+                bat 'docker exec jenkins-parameter-container4 cat  /data/message.txt'
             }
         }
 
