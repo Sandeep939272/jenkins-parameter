@@ -17,13 +17,20 @@ pipeline{
             }
         }
 
+
+        stage('volume creation'){
+            steps{
+                bat'docker volume create flask-data'
+            }
+        }
+
         stage('deployment'){
             steps{
                 bat'''
-                docker stop parameter-cont 2>NUL || echo container not running 
+                docker stop jenkins-paramter-container 2>NUL || echo container not running 
 
-                docker rm parameter-cont 2>NUL || echo container does not exist
-                docker run -d --name jenkins-parameter-container -p 8085:5000 %IMAGE_NAME%:%IMAGE_TAG%
+                docker rm parameter-cont || echo container does not exist
+                docker run -d --name jenkins-parameter-container1 -v flask-data/:data -p 8085:5000 %IMAGE_NAME%:%IMAGE_TAG%
                 '''
 
             }
